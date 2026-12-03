@@ -70,21 +70,3 @@ D:\Desktop\assigment 2 shaqal\
 ├── REPORT.md               # Markdown report with diagrams
 └── DEFENSE_GUIDE.md        # Oral exam Q&A preparation guide
 ```
-
----
-
-## 📄 Generating PDF Report for Email Submission
-
-1. Double click and open `REPORT.html` in Google Chrome or Microsoft Edge.
-2. Edit your Name and Student ID in the document (or in the text).
-3. Click the **"Print to PDF"** button (or press `Ctrl + P`).
-4. Select **"Save as PDF"** as destination, choose A4 paper size, and click **Save**.
-5. Name the file: `StudentFullName-assignment2-report.pdf`.
-
----
-
-## 📧 Email Submission Details
-
-* **To:** `cceken@ku.edu.kz`
-* **Subject line:** `ict-assignment2-StudentFullName`
-* **Attachment:** `StudentFullName-assignment2-report.pdf`
