@@ -1,0 +1,138 @@
+//curl "https://..."
+
+{
+  "info": {
+    "name": "E-Commerce REST API - Assignment 2",
+    "description": "Comprehensive Postman Collection for E-Commerce RESTful Web Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/health"
+      }
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/customers"
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arman Bekenov\",\n  \"email\": \"arman@test.com\",\n  \"phone\": \"+7 701 999 8877\",\n  \"address\": {\n    \"street\": \"Abay Ave 10\",\n    \"city\": \"Almaty\",\n    \"country\": \"Kazakhstan\"\n  }\n}"
+            },
+            "url": "http://localhost:5000/api/customers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get All Employees",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/employees"
+          }
+        },
+        {
+          "name": "Create Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Askar Nurlybek\",\n  \"email\": \"askar@store.kz\",\n  \"role\": \"Manager\",\n  \"department\": \"Warehouse\"\n}"
+            },
+            "url": "http://localhost:5000/api/employees"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/products"
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dell UltraSharp 27\",\n  \"description\": \"4K UHD IPS Monitor\",\n  \"category\": \"Monitors\",\n  \"price\": 499.99,\n  \"stock\": 10,\n  \"sku\": \"MON-DELL-27\"\n}"
+            },
+            "url": "http://localhost:5000/api/products"
+          }
+        },
+        {
+          "name": "Update Product Inventory",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adjustment\": 5\n}"
+            },
+            "url": "http://localhost:5000/api/products/PRODUCT_ID/inventory"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Place New Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"CUSTOMER_ID\",\n  \"items\": [\n    {\n      \"productId\": \"PRODUCT_ID\",\n      \"quantity\": 2\n    }\n  ],\n  \"paymentMethod\": \"Credit Card\",\n  \"shippingAddress\": \"Dostyk Ave 45, Almaty\"\n}"
+            },
+            "url": "http://localhost:5000/api/orders"
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:5000/api/orders"
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Completed\"\n}"
+            },
+            "url": "http://localhost:5000/api/orders/ORDER_ID/status"
+          }
+        }
+      ]
+    }
+  ]
+}

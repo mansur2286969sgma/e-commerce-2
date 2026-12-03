@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Commerce Service</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>E-Commerce REST Service</h1>
+    <span class="status-dot" id="healthStatus">Checking...</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="orders">Orders</button>
+    <button class="tab" data-tab="products">Products</button>
+    <button class="tab" data-tab="customers">Customers</button>
+    <button class="tab" data-tab="employees">Employees</button>
+  </nav>
+
+  <div class="notice">
+    <div id="noticeBox" class="notice-box"></div>
+  </div>
+
+  <main class="container">
+
+    <!-- ORDERS -->
+    <section id="orders" class="panel active">
+      <div class="card">
+        <h2>Place Order</h2>
+        <form id="orderForm">
+          <div class="row">
+            <select id="orderCustomer" required>
+              <option value="">Select customer...</option>
+            </select>
+            <select id="orderProduct" required>
+              <option value="">Select product...</option>
+            </select>
+            <input type="number" id="orderQty" min="1" value="1" placeholder="Quantity" required>
+          </div>
+          <div class="total-line">Total: <span id="orderTotal">$0.00</span></div>
+          <button type="submit" class="btn">Place Order</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Orders</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="panel">
+      <div class="card">
+        <h2>Add Product</h2>
+        <form id="productForm">
+          <div class="row">
+            <input type="text" id="prodName" placeholder="Product name" required>
+            <input type="text" id="prodCategory" placeholder="Category (e.g. Laptops)">
+            <input type="number" id="prodPrice" step="0.01" min="0" placeholder="Price" required>
+            <input type="number" id="prodStock" min="0" placeholder="Stock" required>
+          </div>
+          <button type="submit" class="btn">Add Product</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Products &amp; Inventory</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customers" class="panel">
+      <div class="card">
+        <h2>Add Customer</h2>
+        <form id="customerForm">
+          <div class="row">
+            <input type="text" id="custName" placeholder="Full name" required>
+            <input type="email" id="custEmail" placeholder="Email" required>
+            <input type="text" id="custPhone" placeholder="Phone">
+            <input type="text" id="custAddress" placeholder="Address">
+          </div>
+          <button type="submit" class="btn">Add Customer</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Customers</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="customersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EMPLOYEES -->
+    <section id="employees" class="panel">
+      <div class="card">
+        <h2>Add Employee</h2>
+        <form id="employeeForm">
+          <div class="row">
+            <input type="text" id="empName" placeholder="Full name" required>
+            <input type="email" id="empEmail" placeholder="Email" required>
+            <select id="empRole">
+              <option value="Admin">Admin</option>
+              <option value="Manager">Manager</option>
+              <option value="Cashier" selected>Cashier</option>
+              <option value="Support">Support</option>
+            </select>
+            <input type="text" id="empDept" placeholder="Department">
+          </div>
+          <button type="submit" class="btn">Add Employee</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Employees</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Department</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="employeesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

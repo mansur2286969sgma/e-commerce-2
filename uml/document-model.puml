@@ -1,0 +1,64 @@
+@startuml
+title MongoDB Document Model - E-Commerce System
+
+skinparam shadowing false
+skinparam classBackgroundColor #F8F9FA
+skinparam classBorderColor #333333
+
+entity "Customer (customers)" as Customer {
+  * _id : ObjectId <<PK>>
+  --
+  * name : String
+  * email : String <<unique>>
+  phone : String
+  address : String
+  createdAt : Date
+  updatedAt : Date
+}
+
+entity "Employee (employees)" as Employee {
+  * _id : ObjectId <<PK>>
+  --
+  * name : String
+  * email : String <<unique>>
+  * role : Enum(Admin, Manager, Cashier, Support)
+  department : String
+  createdAt : Date
+  updatedAt : Date
+}
+
+entity "Product (products)" as Product {
+  * _id : ObjectId <<PK>>
+  --
+  * name : String
+  category : String
+  * price : Number (>= 0)
+  * stock : Number (>= 0)
+  createdAt : Date
+  updatedAt : Date
+}
+
+entity "Order (orders)" as Order {
+  * _id : ObjectId <<PK>>
+  --
+  * customer : ObjectId <<FK -> Customer>>
+  * items : OrderItem[] (embedded)
+  * totalAmount : Number (>= 0)
+  status : Enum(Pending, Processing, Completed, Cancelled)
+  createdAt : Date
+  updatedAt : Date
+}
+
+entity "OrderItem (embedded)" as OrderItem {
+  * product : ObjectId <<FK -> Product>>
+  productName : String
+  * quantity : Number (>= 1)
+  unitPrice : Number
+  subtotal : Number
+}
+
+Customer "1" -- "0..*" Order : places
+Order "1" *-- "1..*" OrderItem : contains
+OrderItem "0..*" --> "1" Product : references
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+title UML Deployment Diagram - E-Commerce Web Service
+
+skinparam shadowing false
+skinparam nodeBackgroundColor #F8F9FA
+skinparam nodeBorderColor #333333
+skinparam componentBackgroundColor #FFFFFF
+skinparam componentBorderColor #444444
+skinparam databaseBackgroundColor #FFFFFF
+skinparam databaseBorderColor #444444
+
+node "Client Device" as client {
+  artifact "Web Browser\n(HTML/CSS/JS Testing UI)" as browser
+  artifact "REST Client\n(Postman / curl / requests.http)" as restclient
+}
+
+node "Application Server\n(Node.js Runtime - Port 5000)" as appserver {
+  component "Express.js HTTP Server" as express
+  component "REST API Routes\n(/api/customers, /employees,\n/products, /orders)" as routes
+  component "Controllers & Business Logic\n(Order Total & Stock Deduction)" as controllers
+  component "Mongoose ODM\n(Schema Validation & Mapping)" as mongoose
+  component "Static File Middleware\n(/public)" as staticui
+
+  express --> staticui
+  express --> routes
+  routes --> controllers
+  controllers --> mongoose
+}
+
+node "Database Server\n(MongoDB - Port 27017)" as dbserver {
+  database "ecommerce" as mongodb {
+    collections "customers" as c_cust
+    collections "employees" as c_emp
+    collections "products" as c_prod
+    collections "orders" as c_ord
+  }
+}
+
+browser --> express : HTTP / JSON\n(localhost:5000)
+restclient --> express : HTTP REST / JSON\n(localhost:5000/api)
+mongoose --> mongodb : MongoDB Wire Protocol\n(127.0.0.1:27017)
+
+@enduml

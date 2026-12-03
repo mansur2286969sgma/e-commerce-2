@@ -1,0 +1,90 @@
+### Base URL
+@baseUrl = http://localhost:5000/api
+
+### 1. Health Check
+GET {{baseUrl}}/health
+
+### 2. Get All Customers
+GET {{baseUrl}}/customers
+
+### 3. Create New Customer
+# @name newCustomer
+POST {{baseUrl}}/customers
+Content-Type: application/json
+
+{
+  "name": "Erlan Saparov",
+  "email": "erlan.s@example.com",
+  "phone": "+7 701 444 3322",
+  "address": {
+    "street": "Kabanbay Batyr 15",
+    "city": "Astana",
+    "country": "Kazakhstan"
+  }
+}
+
+### 4. Get All Employees
+GET {{baseUrl}}/employees
+
+### 5. Create Employee
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "name": "Kairat Nurtas",
+  "email": "kairat.manager@store.kz",
+  "role": "Manager",
+  "department": "Logistics"
+}
+
+### 6. Get All Products
+GET {{baseUrl}}/products
+
+### 7. Create Product
+# @name newProduct
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Keychron Q1 Pro Wireless Keyboard",
+  "description": "Custom mechanical keyboard with hot-swappable switches",
+  "category": "Peripherals",
+  "price": 199.99,
+  "stock": 20,
+  "sku": "KB-KEYCHRON-Q1"
+}
+
+### 8. Update Product Inventory (+10 stock)
+PATCH {{baseUrl}}/products/PRODUCT_ID_HERE/inventory
+Content-Type: application/json
+
+{
+  "adjustment": 10
+}
+
+### 9. Place New Order (Customer + Product with Stock deduction)
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerId": "CUSTOMER_ID_HERE",
+  "items": [
+    {
+      "productId": "PRODUCT_ID_HERE",
+      "quantity": 1
+    }
+  ],
+  "paymentMethod": "Credit Card",
+  "shippingAddress": "Kabanbay Batyr 15, Astana"
+}
+
+### 10. Get All Orders
+GET {{baseUrl}}/orders
+
+### 11. Update Order Status
+PATCH {{baseUrl}}/orders/ORDER_ID_HERE/status
+Content-Type: application/json
+
+{
+  "status": "Completed"
+}
